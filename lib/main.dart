@@ -56,13 +56,130 @@ class MyHomePage extends StatelessWidget {
             onPressed: () {},
           ),
         ],      ),
-      body: Center( 
-        child: Image(image: AssetImage('assets/images/magazineInfos.jpg')),
-      ),
-      floatingActionButton: FloatingActionButton(
+      body: const Column( 
+        children: [
+          Image(image: AssetImage('assets/images/magazineInfos.jpg')),
+          PartTitle(),
+          PartText(),
+          PartIcon(),
+          PartRubric(),
+      ]),
+      
+      /*floatingActionButton: FloatingActionButton(
         onPressed: () { print("Tu as clique dessus"); },
         backgroundColor: Colors.pink,
         child: const Text('Click'),
+      ),*/
+    );
+  }
+}
+
+class PartTitle extends StatelessWidget {
+  const PartTitle({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(20),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Bienvenue au Magazine Infos',
+            style: TextStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          SizedBox(height: 5),
+          Text(
+            'Votre magasine numerique, Accessible partout sur terre!',
+            style: TextStyle(fontSize: 14),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PartText extends StatelessWidget {
+  const PartText({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(15),
+      child: Text("Magasine info est bien plus qu'un simple magasine d'information. c'est votre passerelle vers le monde, une source inestimable de connaissances et d'actualites soigneusement slelectionnees pour vous eclairer sur les enjeux mondiaux, la culture, la science et voir meme le divertissement (le jeu)."),
+    );
+  }
+}
+
+class PartIcon extends StatelessWidget {
+  const PartIcon({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(15),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Container(
+            padding: EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Icon(Icons.phone, color: Colors.pink,),
+                SizedBox(height: 5,),
+                Text("TEL", style: TextStyle(color: Colors.pink, fontWeight:FontWeight.bold),),
+              ],
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Icon(Icons.mail, color: Colors.pink,),
+                SizedBox(height: 5,),
+                Text("MAIL", style: TextStyle(color: Colors.pink, fontWeight:FontWeight.bold),),
+              ],
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.all(15),
+            child: Column(
+              children: [
+                Icon(Icons.share, color: Colors.pink,),
+                SizedBox(height: 5,),
+                Text("PARTAGE", style: TextStyle(color: Colors.pink, fontWeight:FontWeight.bold),),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class PartRubric extends StatelessWidget {
+  const PartRubric({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20.0),
+            child: Image(image: AssetImage("assets/images/design.jpg")),
+          ),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20.0),
+            child: Image(image: AssetImage("assets/images/presse.jpg")),
+          ),
+        ]
       ),
     );
   }
